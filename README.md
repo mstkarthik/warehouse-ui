@@ -2,13 +2,20 @@
 
 React and TypeScript frontend for the Warehouse Management System.
 
-**Frontend repository:** https://github.com/mstkarthik/warehouse-ui
+## Live Application
 
-**Backend repository:** https://github.com/mstkarthik/warehouse-api
+**Frontend:** https://warehouse-ui-nine.vercel.app
+
+**Backend API:** https://warehouse-api-ocoh.onrender.com
+
+## Repositories
+
+- [Frontend Repository](https://github.com/mstkarthik/warehouse-ui)
+- [Backend Repository](https://github.com/mstkarthik/warehouse-api)
 
 ## Technology Stack
 
-- React and TypeScript
+- React 19 and TypeScript
 - Vite
 - React Router
 - Axios
@@ -29,34 +36,55 @@ React and TypeScript frontend for the Warehouse Management System.
 
 ## Installation
 
-Prerequisites: Node.js, npm, and a running backend API.
+Prerequisites: Node.js and npm.
 
 ```bash
 git clone https://github.com/mstkarthik/warehouse-ui.git
 cd warehouse-ui
 npm install
+```
+
+For browser-based tests:
+
+```bash
 npx playwright install chromium
 ```
 
 ## Environment Configuration
 
-Create a `.env` file:
+Create a local `.env` file:
 
 ```env
 VITE_API_BASE_URL=http://127.0.0.1:8000/api
 ```
 
-The frontend supports `VITE_API_BASE_URL`, `REACT_APP_API_BASE_URL`, and `API_BASE_URL`, with the Vite variable taking precedence.
+The frontend uses `VITE_API_BASE_URL` to configure the backend API address.
+
+For production, configure the following environment variable in Vercel:
+
+```env
+VITE_API_BASE_URL=https://warehouse-api-ocoh.onrender.com/api
+```
+
+Environment files containing local or sensitive configuration should not be committed.
 
 ## Running Locally
 
-Start the backend separately, then run:
+Start the Django backend separately, then run:
+
+```bash
+npm run dev
+```
+
+The default development address is:
+
+http://localhost:5173
+
+Alternatively:
 
 ```bash
 npm start
 ```
-
-The default development address is `http://localhost:5173`.
 
 ## Available Scripts
 
@@ -67,25 +95,19 @@ The default development address is `http://localhost:5173`.
 | `npm run build` | TypeScript check and production build |
 | `npm run lint` | Run ESLint |
 | `npm test` | Run Playwright tests |
+| `npm run preview` | Preview production build locally |
 
 ## Testing
+
+Run frontend tests:
 
 ```bash
 npm test
 ```
 
-The Playwright configuration uses Chromium and generates a JSON report.
+The Playwright configuration uses Chromium.
 
-To specify a report path:
-
-```powershell
-$env:PLAYWRIGHT_JSON_OUTPUT_FILE="test-results/results.json"
-npm test
-```
-
-The test configuration supports `UI_BASE_URL` and `BASE_URL`.
-
-Authentication tests use the following environment variables:
+Authentication tests can use these environment variables:
 
 - `EVAL_ADMIN_USERNAME`
 - `EVAL_ADMIN_PASSWORD`
@@ -98,18 +120,18 @@ Set credentials locally before running authentication tests. Never commit passwo
 
 ## Backend API
 
-The frontend communicates with the Django REST Framework backend.
+The frontend communicates with a Django REST Framework backend using Axios and JWT Bearer authentication.
 
-See the [backend repository](https://github.com/mstkarthik/warehouse-api) for setup, database configuration, API endpoints, migrations, and demo data seeding.
+See the [backend repository](https://github.com/mstkarthik/warehouse-api) for backend setup, database configuration, API endpoints, migrations, and demo data seeding.
 
 ## Security
 
 - JWT access tokens are stored in session storage.
 - API requests use Bearer token authentication.
-- Frontend role checks control visibility; backend permissions enforce authorization.
+- Frontend role checks control feature visibility.
+- Backend permissions enforce authorization.
 - Environment files and credentials are excluded from version control.
 
 ## Project Documentation
-
 - `DESIGN.md` – Architecture, workflows, role permissions, assumptions, and limitations.
 - `AI_USAGE.md` – AI assistance and verification disclosure.
